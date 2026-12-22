@@ -2,6 +2,9 @@ name: CI
 
 # Console Labs CI runs on our own hardware, never on GitHub-hosted runners.
 # See workflow-templates/README.md for which pool to pick and why.
+# Slow checks or a long queue? Read "PR checks for a monorepo" in
+# https://github.com/consolelabs/devkit/blob/master/docs/impl-playbook/ci-cd-pipeline.md
+
 on:
   pull_request:
   push:
@@ -16,7 +19,8 @@ permissions:
 # its instance instead of holding it.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A new push stops the old run of a pull request. A running main run finishes: a deploy reads it.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
