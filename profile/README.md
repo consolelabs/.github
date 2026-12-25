@@ -21,34 +21,34 @@ Most people know us for **Hidden Bar**: [![Hidden Bar stars on GitHub](https://i
     <td width="33%" valign="top">
       <a href="https://hidden.console.so"><img src="/profile/assets/hidden-bar.jpg" alt="A Mac menu bar with its extra icons tucked away, and again with them shown" width="100%"></a><br>
       <b><a href="https://hidden.console.so">Hidden Bar</a></b><br>
-      Hide the menu bar icons you do not need. Free.
+      Tidy your Mac menu bar. Free.
     </td>
     <td width="33%" valign="top">
       <a href="https://blurred.console.so"><img src="/profile/assets/blurred.jpg" alt="One bright window in front, everything behind it dimmed" width="100%"></a><br>
       <b><a href="https://blurred.console.so">Blurred</a></b><br>
-      Dim every window except the one you work in. Free.
+      Dim all but one window. Free.
     </td>
     <td width="33%" valign="top">
       <a href="https://hackerbar.console.so"><img src="/profile/assets/hacker-bar.jpg" alt="Hacker Bar open under the menu bar, with a story list and an article" width="100%"></a><br>
       <b><a href="https://hackerbar.console.so">Hacker Bar</a></b><br>
-      Hacker News and your feeds in the menu bar. $14.99.
+      Hacker News in the menu bar. $14.99.
     </td>
   </tr>
   <tr>
     <td width="33%" valign="top">
       <a href="https://github.com/consolelabs/handout"><img src="/profile/assets/handout.jpg" alt="The Handout menu with a drop area and three shared files" width="100%"></a><br>
       <b><a href="https://github.com/consolelabs/handout">Handout</a></b><br>
-      Share a file at a link on your own domain. Open source.
+      Share files from your own domain. Open source.
     </td>
     <td width="33%" valign="top">
       <a href="https://spacedown.console.so"><img src="/profile/assets/spacedown.jpg" alt="A Markdown file shown as a clean page in Quick Look" width="100%"></a><br>
       <b><a href="https://spacedown.console.so">Spacedown</a></b><br>
-      Press space on a Markdown file, read it rendered. Open source.
+      Read Markdown in Quick Look. Open source.
     </td>
     <td width="33%" valign="top">
       <a href="https://runnerpool.dev"><img src="/profile/assets/runnerpool.jpg" alt="The Runnerpool fleet overview, with demo data" width="100%"></a><br>
       <b><a href="https://runnerpool.dev">Runnerpool</a></b><br>
-      Run GitHub Actions on machines you own. Free for personal repos.
+      GitHub Actions on your own machines.
     </td>
   </tr>
 </table>
@@ -60,12 +60,12 @@ Most people know us for **Hidden Bar**: [![Hidden Bar stars on GitHub](https://i
     <td width="33%" valign="top">
       <a href="https://three-kingdoms-survivor.pages.dev"><img src="/profile/assets/three-kingdoms-survivor.jpg" alt="Key art: three warlords in armour at sunset, in pixel art" width="100%"></a><br>
       <b><a href="https://three-kingdoms-survivor.pages.dev">Three Kingdoms Survivor</a></b><br>
-      Hold back endless armies. Play free in the browser.
+      Hold back endless armies. Free in the browser.
     </td>
     <td width="33%" valign="top">
       <a href="https://playbombom.pages.dev"><img src="/profile/assets/bombom.jpg" alt="Key art: the Bombom logo and its fighters on two cliffs" width="100%"></a><br>
       <b><a href="https://playbombom.pages.dev">Bombom</a></b><br>
-      Artillery duels online. Play free in the browser.
+      Online artillery duels. Free in the browser.
     </td>
     <td width="33%" valign="top">
       <a href="https://console.so/games/safu/"><img src="/profile/assets/safu.png" alt="Safu on the Playdate screen: a safe dial and three rule cards" width="100%"></a><br>
