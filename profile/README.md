@@ -83,7 +83,7 @@ Nine more Playdate games are on the way: [see them all](https://console.so/games
 - **[leech](https://github.com/consolelabs/leech)**: a small AI agent in a browser tab. Refresh it mid-task and it carries on. [Try it](https://leech.console.so/app).
 - **[clot](https://github.com/consolelabs/clot)**: history that survives crashes, for agents and other long-running work.
 - **[Blood Bank](https://bloodbank.console.so)**: a directory of packages for the Blood language, each one installed and type-checked.
-- **[Runnerpool](https://github.com/consolelabs/runnerpool)**: a fresh virtual machine for every CI job, on Macs, Linux and Windows machines you own.
+- **[Runnerpool](https://github.com/consolelabs/runnerpool)**: run your GitHub Actions jobs inside virtual machines, on the Macs and Linux machines you own.
 
 ## Neko
 
