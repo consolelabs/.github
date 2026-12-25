@@ -12,7 +12,7 @@ This is what we do about it.
 
 ## 1. Hidden Gems: see why people stop
 
-<a href="https://hiddengems.console.so"><img src="/profile/img/gems.png" width="100%" alt="Hidden Gems: two dotted statues reach for a floating gem, above the words: Great posts are cut like gems"></a>
+<a href="https://hiddengems.console.so"><img src="/profile/img/gems-hero.png" width="100%" alt="Hidden Gems: two dotted statues reach for a floating gem, above the words: Great posts are cut like gems"></a>
 
 Some posts on X stop you in the middle of a scroll. **[Hidden Gems](https://hiddengems.console.so)** takes them apart frame by frame: the hook, the story, the moves, the sound.
 
@@ -36,7 +36,7 @@ Games and apps need a lot of building and testing. We made our own tools for tha
 
 - **[Runnerpool](https://runnerpool.dev)** runs your GitHub Actions jobs on the Macs and Linux machines you already own.
 - **[devkit](https://github.com/consolelabs/devkit)** checks the work of coding agents. It breaks the code on purpose, to see if the tests notice.
-- **[Repokit](https://repokit.console.so)** gives a team one way of working, also when everyone uses a different agent.
+- **[Repokit](https://repokit.console.so)** is a harness for coding agents. It lives in your repo, and every agent meets the same rules there.
 
 <sub>The picture shows the next version of Runnerpool, with demo data.</sub>
 
