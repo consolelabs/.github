@@ -12,7 +12,7 @@ This is what we do about it.
 
 ## 1. Hidden Gems: see why people stop
 
-<a href="https://hiddengems.console.so"><img src="/profile/img/hidden-gems.png" width="100%" alt="Hidden Gems: two dotted statues reach for a floating gem, above the words: Great posts are cut like gems"></a>
+<a href="https://hiddengems.console.so"><img src="/profile/img/gems.png" width="100%" alt="Hidden Gems: two dotted statues reach for a floating gem, above the words: Great posts are cut like gems"></a>
 
 Some posts on X stop you in the middle of a scroll. **[Hidden Gems](https://hiddengems.console.so)** takes them apart frame by frame: the hook, the story, the moves, the sound.
 
