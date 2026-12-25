@@ -1,90 +1,94 @@
-# A small studio making games and apps<br>worth showing off.
+# What makes you stop and look?
 
-Console Labs is four people. We take one idea and cut until it is the whole thing, so most of what we make starts with a single move. You may know the first one.
+Attention is the scarce thing now. Every feed, badge and notification asks for a piece of yours, and most of them give little back.
 
-<br>
+Console Labs is four people working on that one problem. We want to know what earns attention, and we build things that are worth it.
 
-## Click the arrow
-
-<a href="https://github.com/consolelabs/hidden"><img src="/profile/img/hidden-one-click.png" width="100%" alt="Two menu bars. Before: five icons sit left of the arrow. After one click on the arrow they are gone."></a>
-
-The crowd in your menu bar is gone. Click again, it is back. **[Hidden Bar](https://github.com/consolelabs/hidden)** is free and open source, and nearly 16,000 people gave it a star.
+**So we make games.** Nobody has to play a game. It has to earn every minute, and that teaches us more than any feed can.
 
 <br>
 
-## Turn the crank
-
-<a href="https://console.so/games/safu/"><img src="/profile/img/safu.gif" align="right" width="400" alt="Safu on the Playdate screen: a safe dial turns, K-CHIK! jumps out at a sweet spot, and a lamp lights up"></a>
-
-Slowly. Listen for the click. Turn back.
-
-**[Safu](https://console.so/games/safu/)** is a safe to crack on [Playdate](https://play.date), the yellow console with a crank. Eight floors, eight bosses, one clock.
-
-[Nine more games](https://console.so/games/) for it are on the way.
-
-<br clear="both">
-<br>
-
-## Click a window
-
-<a href="https://blurred.console.so"><img src="/profile/img/blurred.gif" width="100%" alt="A Mac desktop with three windows. The one in use is bright and the rest is dark. The light moves from a magazine page to a lighthouse print to a map."></a>
-
-It keeps the light, and everything behind it goes dark. **[Blurred](https://blurred.console.so)** is sunglasses for the rest of your Mac. Free.
+Three things come out of this work:
 
 <br>
 
-## Press space
+## 1. Hidden Gems: see why people stop
 
-<a href="https://github.com/consolelabs/spacedown"><picture><source media="(prefers-color-scheme: dark)" srcset="/profile/img/spacedown-raw-dark.png"><img src="/profile/img/spacedown-raw-light.png" width="49%" alt="A Markdown file in Quick Look as plain text, full of hashes and pipes"></picture></a>
-<a href="https://github.com/consolelabs/spacedown"><picture><source media="(prefers-color-scheme: dark)" srcset="/profile/img/spacedown-page-dark.png"><img src="/profile/img/spacedown-page-light.png" width="49%" alt="The same file with Spacedown: a clean page with a green tip and a table"></picture></a>
+<a href="https://hiddengems.console.so"><img src="/profile/img/hidden-gems.png" width="100%" alt="Hidden Gems: two dotted statues reach for a floating gem, above the words: Great posts are cut like gems"></a>
 
-Left, a Markdown file on your Mac today. Right, the same key with **[Spacedown](https://github.com/consolelabs/spacedown)**. Free.
+Some posts on X stop you in the middle of a scroll. **[Hidden Gems](https://hiddengems.console.so)** takes them apart frame by frame: the hook, the story, the moves, the sound.
+
+Hand one to your coding agent, and it builds a video for your own product in that format.
 
 <br>
 
-## Now hold it
+## 2. Games: earn every minute
+
+Each game starts with one thing your hands do: turn, hold, walk. Then it keeps opening up.
+
+Three are out, and nine more are on the way. [Play one now](#play-one-now).
+
+<br>
+
+## 3. Tools: ship with a small team
+
+<a href="https://runnerpool.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="/profile/img/runnerpool-dark.png"><img src="/profile/img/runnerpool-light.png" width="100%" alt="The Runnerpool app: a list of what needs you first, and one server open at the side, healthy and free"></picture></a>
+
+Games and apps need a lot of building and testing. We made our own tools for that, and you can use them too.
+
+- **[Runnerpool](https://runnerpool.dev)** runs your GitHub Actions jobs on the Macs and Linux machines you already own.
+- **[devkit](https://github.com/consolelabs/devkit)** checks the work of coding agents. It breaks the code on purpose, to see if the tests notice.
+- **[Repokit](https://repokit.console.so)** gives a team one way of working, also when everyone uses a different agent.
+
+<sub>The picture shows the next version of Runnerpool, with demo data.</sub>
+
+<br>
+
+---
+
+<br>
+
+## Play one now
 
 <a href="https://playbombom.pages.dev"><img src="/profile/img/bombom.png" width="100%" alt="Bombom: a small pilot has fired a ball of fire across a purple desert at a skeleton king in front of his cave"></a>
 
-Let go at the right moment and the Bone King burns. **[Bombom](https://playbombom.pages.dev)** opens in your browser, already in the fight. Later, send friends a link and fire at them.
+**[Bombom](https://playbombom.pages.dev)**: hold, aim, let go. Then everyone watches where it lands. Free in the browser, and you can send friends a link to fight you.
 
 <br>
-
-## Just walk
 
 <a href="https://three-kingdoms-survivor.pages.dev"><img src="/profile/img/three-kingdoms.png" width="100%" alt="Three Kingdoms Survivor: a general in green sweeps a glowing arc through the soldiers around him"></a>
 
-The blade swings by itself. Your job is to be in the right place when a whole army arrives. **[Three Kingdoms Survivor](https://three-kingdoms-survivor.pages.dev)** is free in the browser.
-
-<sub>Both games start in Vietnamese. For English: in Bombom, leave the first fight by the door icon and press VI. In Three Kingdoms, open Cài đặt, then Ngôn ngữ.</sub>
+**[Three Kingdoms Survivor](https://three-kingdoms-survivor.pages.dev)**: the blade swings by itself. Your eyes do the work, and find the gap before the army closes it. Free in the browser.
 
 <br>
 
-## Close the tab
+<a href="https://console.so/games/safu/"><img src="/profile/img/safu.gif" align="right" width="400" alt="Safu on the Playdate screen: a safe dial turns, K-CHIK! jumps out at a sweet spot, and a lamp lights up"></a>
 
-<a href="https://hackerbar.console.so"><picture><source media="(prefers-color-scheme: dark)" srcset="/profile/img/hacker-bar-dark.png"><img src="/profile/img/hacker-bar-light.png" align="right" width="400" alt="Hacker Bar under its menu bar icon: ferncliff replied to your Show HN"></picture></a>
+**[Safu](https://console.so/games/safu/)**: turn the crank slowly. Listen for the click. Turn back.
 
-You asked something on Hacker News and went back to work. **[Hacker Bar](https://hackerbar.console.so)** tells you when somebody answers.
-
-$14.99, once, on the Mac App Store.
+A safe to crack on [Playdate](https://play.date), the yellow console with a crank. [Nine more games](https://console.so/games/) for it are on the way.
 
 <br clear="both">
+
+<sub>The two browser games start in Vietnamese. For English: in Bombom, leave the first fight by the door icon and press VI. In Three Kingdoms, open Cài đặt, then Ngôn ngữ.</sub>
+
 <br>
 
-## Type one line
+## Small Mac apps, each with a tip
 
-<a href="https://github.com/consolelabs/handout"><picture><source media="(prefers-color-scheme: dark)" srcset="/profile/img/handout-dark.png"><img src="/profile/img/handout-light.png" align="right" width="400" alt="The page a client opens: three homepage designs and a PDF quote"></picture></a>
+These give some attention back: a quieter menu bar, a calmer screen, one tab less to check.
 
-`handout add north-cove-homepage`
+<a href="https://github.com/consolelabs/hidden"><img src="/profile/img/hidden-one-click.png" width="100%" alt="Two menu bars. Before: five icons sit left of the arrow. After one click on the arrow they are gone."></a>
 
-The folder is now this page, on your own domain, and the link is on your clipboard. **[Handout](https://github.com/consolelabs/handout)** is free and open source.
+You may know the first one. Nearly 16,000 people gave it a star.
 
-<br clear="both">
-<br>
-
-## Break your own code
-
-Your agent says the tests pass. Would they fail if the code was wrong? **[devkit](https://github.com/consolelabs/devkit)** breaks it on purpose and looks. It works with Claude Code, Codex, Antigravity and Devin.
+| App | What it does | Tip |
+|---|---|---|
+| **[Hidden Bar](https://github.com/consolelabs/hidden)**<br>Free | Hides menu bar icons | Hold <kbd>⌘</kbd> and drag an icon to the left of the arrow. |
+| **[Blurred](https://blurred.console.so)**<br>Free | Dims every window but yours | Two screens? Set *Blur mode* to *Parallel*, and each keeps one bright window. |
+| **[Hacker Bar](https://hackerbar.console.so)**<br>$14.99, once | Tells you when somebody answers on Hacker News | Press <kbd>Space</kbd> on a headline to read the article beside the list. |
+| **[Spacedown](https://github.com/consolelabs/spacedown)**<br>Free | Shows a Markdown file as a page in Finder | Keep it open and press the arrow keys to walk through the folder. |
+| **[Handout](https://github.com/consolelabs/handout)**<br>Free | Turns a file or folder into a link on your own domain | `handout add 3000` shares the site you are building, live. |
 
 <br>
 
@@ -99,14 +103,12 @@ Take the cat with you as [Telegram emoji](https://t.me/addemoji/CyberNekoEmoji) 
 <br clear="both">
 
 <details>
-<summary><b>One more arrow. You know what it does.</b></summary>
+<summary><b>More from the lab</b></summary>
 <br>
 
 - **[leech](https://leech.console.so)**: refresh the page while this AI agent works, and it carries on. [Open it](https://leech.console.so/app), no key and no account.
 - **[clot](https://github.com/consolelabs/clot)**: the part of leech that remembers, for your own programs.
 - **[Blood Bank](https://bloodbank.console.so)**: packages for the Blood language, each one installed and type-checked.
-- **[Runnerpool](https://runnerpool.dev)**: your GitHub Actions jobs, in virtual machines on hardware you own.
-- **[Repokit](https://repokit.console.so)**: one way of working for a team where everyone uses a different coding agent.
 - **[VimMotion](https://github.com/consolelabs/VimMotionApp)**: reach any button on your Mac from the keyboard.
 
 We also built crypto products once. [Some of that code](https://github.com/orgs/consolelabs/repositories?q=archived%3Atrue) is still public.
