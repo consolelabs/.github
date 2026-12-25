@@ -1,14 +1,12 @@
 # What makes you stop and look?
 
-Attention is the scarce thing now. Every feed, badge and notification asks for a piece of yours, and most of them give little back.
+Attention is the scarce thing now. A whole economy runs on it: every feed, badge and notification wants a piece of yours, and most of them give little back.
 
-Console Labs is four people working on that one problem. We want to know what earns attention, and we build things that are worth it.
+Console Labs is four people who want to do better. We study what earns attention, and we build things that are worth the minutes you give them.
 
-**So we make games.** Nobody has to play a game. It has to earn every minute, and that teaches us more than any feed can.
+**Games are at the centre.** Nobody has to play a game, so it only works when it is worth your time. We hold everything else we make to that same test.
 
-<br>
-
-Three things come out of this work:
+This is what we do about it.
 
 <br>
 
