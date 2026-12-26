@@ -18,7 +18,10 @@ get() {
   body=$(curl -fsS --max-time 20 -H @- -H 'Accept: application/vnd.github+json' \
     "${GITHUB_API_URL:-https://api.github.com}/repos/$GITHUB_REPOSITORY/$1" \
     <<< "Authorization: Bearer $TOKEN" 2> /dev/null) || no "cannot read $2"
+  has_text || no "the answer for $2 is empty"
 }
+# jq 1.6 ends with 0 on empty input, so no empty text may reach pick.
+has_text() { [[ $body == *[![:space:]]* ]]; }
 # Reads one value or truth from $body. Fails on null, false, no output and on an odd answer.
 pick() { jq -er "$@" <<< "$body" 2> /dev/null; }
 is_sha() { [[ $1 =~ ^[0-9a-f]{40}$ && ! $1 =~ ^0+$ ]]; }
@@ -31,7 +34,7 @@ jobs=$(sed 's/^[[:space:]]*//; s/[[:space:]]*$//; /^$/d' <<< "${JOBS:-}")
 
 # 1. A plain push to the default branch.
 [ "${GITHUB_EVENT_NAME:-}" = push ] || no "this is not a push"
-body=$(cat "${GITHUB_EVENT_PATH:-}" 2> /dev/null) || no "cannot read the event"
+body=$(cat "${GITHUB_EVENT_PATH:-}" 2> /dev/null) && has_text || no "cannot read the event"
 default=$(pick '.repository.default_branch | strings') || no "cannot read the event"
 [ "${GITHUB_REF:-}" = "refs/heads/$default" ] || no "this is not the default branch"
 pick --arg sha "$GITHUB_SHA" '.after == $sha and .forced == false' > /dev/null ||
@@ -68,7 +71,7 @@ pick 'type == "array" and length < 100
   no "the base of pull request $number changed, or its history is too long to tell"
 get "pulls?state=all&head=$siblings&per_page=100" "the pull requests of the branch"
 pick --arg sha "$head" --argjson number "$number" \
-  '[.[] | select(.head.sha == $sha) | .number] == [$number]' > /dev/null ||
+  'length < 100 and [.[] | select(.head.sha == $sha) | .number] == [$number]' > /dev/null ||
   no "another pull request may share the head"
 
 # 5. The newest run of the workflow for that head, finished.

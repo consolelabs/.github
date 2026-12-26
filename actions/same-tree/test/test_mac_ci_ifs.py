@@ -5,6 +5,7 @@
 OLD_WORKFLOW=<file> also compares every call without tested: true with that older file.
 Needs PyYAML.
 """
+import functools
 import itertools
 import json
 import os
@@ -63,15 +64,23 @@ def evaluate(source, values, status="success"):
     return eval(python, {"__builtins__": {}}, scope)  # the source is our own workflow file
 
 
+@functools.lru_cache
+def load(file):
+    return yaml.safe_load(file.read_text())
+
+
 def runs(condition, values, status):
     """An `if` with no status function only holds after success."""
     condition = str("success()" if condition is None else condition)
     return (bool(STATUS.search(condition)) or status == "success") and bool(evaluate(condition, values, status))
 
 
-def simulate(event, branch, failing=(), detect="true", file=WORKFLOW, **inputs):
-    """Returns {job: [steps that run]}. failing names steps of the job test that go red."""
-    workflow = yaml.safe_load(file.read_text())
+def simulate(event, branch, failing=(), detect="true", file=WORKFLOW, seen="success", **inputs):
+    """Returns {job: [steps that run]}. failing names steps of the job test that go red.
+
+    seen is the state a job of the called workflow starts from: "failure" is the case where
+    GitHub counts a skipped or red need of the caller against it."""
+    workflow = load(file)
     values = {f"inputs.{name}": str(spec.get("default", "")) for name, spec in
               workflow[True]["workflow_call"]["inputs"].items()}
     assert file != WORKFLOW or all(f"inputs.{name}" in values for name in inputs), inputs
@@ -80,7 +89,7 @@ def simulate(event, branch, failing=(), detect="true", file=WORKFLOW, **inputs):
                "github.event.repository.default_branch": "main"}
     out = {}
     for name, job in workflow["jobs"].items():
-        if not runs(job.get("if"), values, "success"):
+        if not runs(job.get("if"), values, seen):
             if name == "detect":
                 values["needs.detect.result"] = "skipped"
             continue
@@ -121,11 +130,12 @@ class Ifs(unittest.TestCase):
                 with self.subTest(event=event, branch=branch, schemes=schemes, release=release, tested=tested):
                     ran = simulate(event, branch, tested=tested, release_scheme=release, **SCHEMES[schemes], **COMMANDS)
                     screen = schemes not in ("none", "logic")
+                    skips = tested == "true" and event == "push"
                     builds = bool(release) and event != "pull_request" and branch == "main"
                     want = {}
-                    if "logic" in schemes and tested != "true":
+                    if "logic" in schemes and not skips:
                         want["logic"] = TEST_STEPS[:3]
-                    steps = ([] if tested == "true" else TEST_STEPS) + (RELEASE_STEPS if builds else [])
+                    steps = ([] if skips else TEST_STEPS) + (RELEASE_STEPS if builds else [])
                     if screen and steps:
                         want["test"] = steps
                     if builds and not screen:
@@ -144,6 +154,14 @@ class Ifs(unittest.TestCase):
                 for tested in ({}, {"tested": ""}, {"tested": "false"}, {"tested": "yes"}):
                     self.assertEqual(simulate(event, branch, failing, detect, **call, **tested), before)
 
+    def test_skipped_or_red_seen_stops_nothing(self):
+        for (event, branch), schemes, release in CASES:
+            for tested in ("", "true"):
+                call = dict(tested=tested, release_scheme=release, **SCHEMES[schemes])
+                with self.subTest(event=event, branch=branch, **call):
+                    self.assertEqual(simulate(event, branch, seen="failure", **call), simulate(event, branch, **call))
+                    self.assertEqual(simulate(event, branch, seen="cancelled", **call), {})
+
     def test_a_red_test_still_builds_release(self):
         ran = simulate("push", "main", failing=["Test"], screen_scheme="S", release_scheme="R")
         self.assertIn("Release build", ran["test"])
@@ -154,7 +172,7 @@ class Ifs(unittest.TestCase):
             self.assertEqual("test" in ran, there, detect)
 
     def test_runner_of_detect(self):
-        runner = yaml.safe_load(WORKFLOW.read_text())["jobs"]["detect"]["runs-on"]
+        runner = load(WORKFLOW)["jobs"]["detect"]["runs-on"]
         mac, linux = '["self-hosted", "macos-build"]', '["self-hosted", "pr-shared"]'
         for name, want in (("", mac), (linux, linux)):
             values = {"inputs.detect_runner": name, "inputs.build_runner": mac}

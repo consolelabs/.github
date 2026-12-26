@@ -122,7 +122,7 @@ class SameTree(unittest.TestCase):
 
     def test_every_call_fails_closed(self):
         for path in good():
-            for bad in (401, 403, 404, 429, 500, "", "not json", "null", "[]", "{}", "[null]"):
+            for bad in (401, 403, 404, 429, 500, "", " \n", "not json", "null", "[]", "{}", "[null]"):
                 with self.subTest(path=path, answer=bad):
                     self.api = good()
                     self.api[path] = bad
@@ -158,8 +158,8 @@ class SameTree(unittest.TestCase):
                 self.setUp()
                 self.event.update(change)
                 self.assert_false("tested=false")
-        self.event = "not json"
-        self.assert_false("event")
+        for self.event in ("not json", ""):
+            self.assert_false("event")
 
     def test_tree_differs(self):
         self.api[HEAD_COMMIT]["tree"]["sha"] = OTHER
@@ -192,6 +192,13 @@ class SameTree(unittest.TestCase):
 
     def test_second_pull_request_with_the_same_head(self):
         self.api[SIBLINGS].append({**self.api[SIBLINGS][0], "number": 8})
+        self.assert_false("another pull request")
+
+    def test_full_page_of_pull_requests_of_the_branch(self):
+        old = {**self.api[SIBLINGS][0], "head": {"sha": OTHER}}
+        self.api[SIBLINGS] += [{**old, "number": n} for n in range(100, 198)]
+        self.assertEqual(self.answer()[0], "tested=true\n")
+        self.api[SIBLINGS].append({**old, "number": 198})
         self.assert_false("another pull request")
 
     def test_run_does_not_fit(self):

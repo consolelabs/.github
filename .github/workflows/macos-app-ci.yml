@@ -96,7 +96,7 @@ on:
         type: string
         default: ""
       tested:
-        description: "true when the pull request already tested exactly these files (actions/same-tree): leaves out the logic job and the test steps, the Release build stays; any other value changes nothing"
+        description: "Counts only on a push. true when the pull request already tested exactly these files (actions/same-tree): leaves out the logic job and the test steps, the Release build stays; any other value changes nothing"
         type: string
         default: ""
 
@@ -150,8 +150,10 @@ jobs:
           echo "run=$run" >> "$GITHUB_OUTPUT"
           echo "screen job runs: $run"
 
+  # !cancelled() here and in "release": a skipped or red job that the caller needs must not
+  # skip them too, because a skipped job looks green.
   logic:
-    if: inputs.logic_scheme != '' && inputs.tested != 'true'
+    if: ${{ !cancelled() && inputs.logic_scheme != '' && !(inputs.tested == 'true' && github.event_name == 'push') }}
     runs-on: ${{ fromJSON(inputs.build_runner) }}
     timeout-minutes: 20
     steps:
@@ -188,7 +190,7 @@ jobs:
   # The screen job keeps the id "test", so a caller's check name ("<caller job> / test") does not
   # change. It runs screen_scheme (or the old test_scheme) on the screen runner, except that
   # build-for-testing and iOS Simulator runs need no screen and go to the build runner.
-  # With tested: true it runs only the Release build; the last part of its "if" is RELEASE_HERE,
+  # With tested: true on a push it runs only the Release build; the last part of its "if" is RELEASE_HERE,
   # because env cannot be read there. Change both together.
   test:
     needs: detect
@@ -196,21 +198,22 @@ jobs:
       ${{ !cancelled()
       && (inputs.screen_scheme != '' || inputs.test_scheme != '')
       && !(needs.detect.result == 'success' && needs.detect.outputs.run == 'false')
-      && (inputs.tested != 'true' || (inputs.release_scheme != '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))) }}
+      && (!(inputs.tested == 'true' && github.event_name == 'push') || (inputs.release_scheme != '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))) }}
     runs-on: ${{ fromJSON((inputs.test_action == 'build-for-testing' || contains(inputs.destination, 'iOS Simulator')) && inputs.build_runner || inputs.test_runner) }}
     # Room for the tests and the Release build; each has its own 20 minute limit, so a hung
     # test cannot take the Release build's time.
     timeout-minutes: 45
     env:
+      TESTED: ${{ inputs.tested == 'true' && github.event_name == 'push' }}
       RELEASE_HERE: ${{ inputs.release_scheme != '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     steps:
       - uses: actions/checkout@v5
-        if: inputs.tested != 'true'
+        if: env.TESTED != 'true'
         with:
           persist-credentials: false
 
       - name: Pre-test checks
-        if: inputs.tested != 'true' && inputs.pre_test_command != ''
+        if: env.TESTED != 'true' && inputs.pre_test_command != ''
         env:
           PRE_TEST_COMMAND: ${{ inputs.pre_test_command }}
         run: eval "$PRE_TEST_COMMAND"
@@ -218,7 +221,7 @@ jobs:
       # Ad hoc signing: a runner LaunchAgent cannot reach a login-keychain signing key.
       # No -quiet here: it hides the assertion text of a failing test.
       - name: Test
-        if: inputs.tested != 'true'
+        if: env.TESTED != 'true'
         timeout-minutes: 20
         env:
           PROJECT: ${{ inputs.project }}
@@ -239,7 +242,7 @@ jobs:
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
 
       - name: Quit the test host
-        if: always() && inputs.tested != 'true'
+        if: always() && env.TESTED != 'true'
         run: |
           host="$HOME/ci-cache/${GITHUB_REPOSITORY//\//_}/test/Build/"
           pkill -f "$host" || true
@@ -279,7 +282,7 @@ jobs:
 
   # Release for a caller with no screen job. A caller with one builds it in "test" above.
   release:
-    if: inputs.release_scheme != '' && inputs.screen_scheme == '' && inputs.test_scheme == '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    if: ${{ !cancelled() && inputs.release_scheme != '' && inputs.screen_scheme == '' && inputs.test_scheme == '' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
     runs-on: ${{ fromJSON(inputs.build_runner) }}
     timeout-minutes: 20
     steps:

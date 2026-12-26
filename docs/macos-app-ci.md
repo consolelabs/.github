@@ -132,9 +132,9 @@ A squash merge of an up to date pull request puts the same files on the default 
 
 | `tested` | Logic job | Screen job | `release` job |
 |---|---|---|---|
-| `true`, Release is built (push or manual run on the default branch, `release_scheme` set) | does not start | builds only Release | as before |
-| `true`, no Release | does not start | does not start | does not start |
-| anything else, or not set | as before | as before | as before |
+| `true` on a push to the default branch, `release_scheme` set | does not start | builds only Release | as before |
+| `true` on any other push | does not start | does not start | does not start |
+| `true` on any other event, any other value, or not set | as before | as before | as before |
 
 The action says `true` only when all of this holds. In every other case, a failed read included, it says `false`, prints one line why, and the tests run.
 
@@ -177,7 +177,7 @@ Each is off by default, so a caller that does not set it sees no change.
 | `logic_scheme` | Runs a scheme with no `TEST_HOST` on the build runner on every call | Pure-logic code in its own test target |
 | `screen_scheme` | Runs the app-hosted and render scheme; same as the old `test_scheme` | Tests that open the app |
 | `ui_paths` | A PR runs the screen job only if its diff touches one of these globs | The screen tests are slow and only UI changes need them |
-| `tested` | `true` leaves out the logic job and the test steps; the Release build stays | The answer of `actions/same-tree`, see "No second test after the merge" |
+| `tested` | On a push, `true` leaves out the logic job and the test steps; the Release build stays | The answer of `actions/same-tree`, see "No second test after the merge" |
 | `parallel_testing` | Adds `-parallel-testing-enabled YES` to the test run | Tests spread over several classes; measure before and after |
 | `test_action` | `test` (default) or `build-for-testing`; `build-for-testing` runs on the build runner | A destination with no runtime to run on: the VM has the iOS Simulator SDK, so a caller without a Simulator runtime passes `build-for-testing` with `destination: generic/platform=iOS Simulator` |
 | `pre_test_command` | Runs before `xcodebuild` in the logic job and again in the screen job | Cheap scripted checks, or generating the project (each job has its own checkout) |
