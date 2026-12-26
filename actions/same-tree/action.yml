@@ -1,0 +1,30 @@
+name: Same tree
+description: Says whether the pull request of a push to the default branch already tested exactly these files. Any doubt is false; it never fails the job.
+
+inputs:
+  workflow:
+    description: File name of the workflow that ran the tests, for example ci.yml
+    required: true
+  jobs:
+    description: Names of the test jobs as the run shows them, one per line, for example "ci / test". Name every job whose test is left out.
+    required: true
+  token:
+    description: Token with contents, actions and pull-requests read
+    default: ${{ github.token }}
+
+outputs:
+  tested:
+    description: "true or false"
+    value: ${{ steps.check.outputs.tested }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        WORKFLOW: ${{ inputs.workflow }}
+        JOBS: ${{ inputs.jobs }}
+        TOKEN: ${{ inputs.token }}
+      # The script ends with 0 by itself; the second half is for a script that cannot start.
+      run: bash "$GITHUB_ACTION_PATH/same-tree.sh" || echo "tested=false" >> "$GITHUB_OUTPUT"
