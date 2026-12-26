@@ -2,7 +2,8 @@ name: CI
 
 # Starter for a dwarvesf macOS app. The standard and the reasons: docs/macos-app-ci.md
 # in consolelabs/.github. Fill in the three paths, delete release_scheme if the app has
-# no separate release scheme, and keep the rest as is.
+# no separate release scheme, and keep the rest as is. If this file is not called ci.yml, or you
+# add logic_scheme, change the inputs of the job "seen" too.
 
 on:
   pull_request:
@@ -20,9 +21,32 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Did the pull request already test exactly these files? Any doubt says no.
+  seen:
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, pr-shared]   # a public repo uses ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      tested: ${{ steps.tree.outputs.tested }}
+    steps:
+      - id: tree
+        uses: consolelabs/.github/actions/same-tree@main
+        with:
+          workflow: ci.yml              # the name of this file
+          jobs: |                       # every test job of ci, as the run shows it
+            ci / test
+
   ci:
+    needs: seen
+    if: ${{ !cancelled() }}             # runs too when seen is skipped or red
     uses: consolelabs/.github/.github/workflows/macos-app-ci.yml@main
     with:
+      tested: ${{ needs.seen.outputs.tested }}
+      detect_runner: '["self-hosted", "pr-shared"]'   # used once you set ui_paths
       project: MyApp/MyApp.xcodeproj
       test_scheme: MyApp
       release_scheme: MyAppDirect

@@ -38,6 +38,7 @@ Which input picks which label:
 |---|---|---|
 | `build_runner` | `["self-hosted", "macos-build"]` | the logic job, the screen job when it only builds or uses the iOS Simulator, the `ui_paths` check, the Release build of a caller with no screen job |
 | `test_runner` | `["self-hosted", "macos-ui"]` | the screen job for an app-hosted or render test |
+| `detect_runner` | empty: `build_runner` | the `ui_paths` check, which needs only bash and git; send it to a Linux runner to keep a Mac free |
 
 The defaults are soft: a caller may pass its own label list. A screen job runs on `build_runner` when `test_action` is `build-for-testing` or `destination` contains `iOS Simulator`; otherwise on `test_runner`. `destination` and `test_action` apply to both test jobs, so an app with iOS logic tests and macOS screen tests makes two calls.
 
@@ -60,7 +61,7 @@ In the screen job, Release builds even when the tests fail, from a fresh checkou
 | Push (the default branch or any other) | always | always |
 | Manual run (`workflow_dispatch`) | always | always |
 
-The `ui_paths` check is one small job on the build runner. It reads the PR's own changes (the merge commit against its base parent) with `git`, no third-party action. It fails open: if the diff cannot be read, the screen job runs. The logic job never waits on it.
+The `ui_paths` check is one small job on the build runner, or on `detect_runner` when set. It reads the PR's own changes (the merge commit against its base parent) with `git`, no third-party action. It fails open: if the diff cannot be read, the screen job runs. The logic job never waits on it.
 
 `ui_paths` is a newline or comma list of globs, matched with bash rules: `*` also matches `/`, so `App/Views/**` and `App/Views/*` are the same; a trailing `/` means the whole folder; `**/*.xib` matches a `.xib` at any depth, the top level included.
 
@@ -84,9 +85,33 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Did the pull request already test exactly these files? Any doubt says no.
+  seen:
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, pr-shared]   # a public repo uses ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      tested: ${{ steps.tree.outputs.tested }}
+    steps:
+      - id: tree
+        uses: consolelabs/.github/actions/same-tree@main
+        with:
+          workflow: ci.yml              # the name of this file
+          jobs: |                       # every test job of ci, as the run shows it
+            ci / logic
+            ci / test
+
   ci:
+    needs: seen
+    if: ${{ !cancelled() }}             # runs too when seen is skipped or red
     uses: consolelabs/.github/.github/workflows/macos-app-ci.yml@main
     with:
+      tested: ${{ needs.seen.outputs.tested }}
+      detect_runner: '["self-hosted", "pr-shared"]'
       project: MyApp/MyApp.xcodeproj
       logic_scheme: MyAppLogic        # no TEST_HOST; build runner, every run
       screen_scheme: MyApp            # app-hosted and render tests; screen runner
@@ -101,6 +126,30 @@ jobs:
 
 An existing caller that passes only `test_scheme` needs no change: `test_scheme` is the old name of `screen_scheme`, and the job keeps its id, so the check name stays `<caller job> / test`. `screen_scheme` wins when both are set. The one placement difference: a `test_scheme` call with `build-for-testing` or an iOS Simulator destination now runs on the build runner instead of the screen runner.
 
+### No second test after the merge
+
+A squash merge of an up to date pull request puts the same files on the default branch that the pull request tested. The job `seen` in the example asks [actions/same-tree](../actions/same-tree/action.yml) on a Linux runner and passes the answer on as `tested`. Leave out `seen`, `needs`, `if` and `tested`, and every push tests as before.
+
+| `tested` | Logic job | Screen job | `release` job |
+|---|---|---|---|
+| `true`, Release is built (push or manual run on the default branch, `release_scheme` set) | does not start | builds only Release | as before |
+| `true`, no Release | does not start | does not start | does not start |
+| anything else, or not set | as before | as before | as before |
+
+The action says `true` only when all of this holds. In every other case, a failed read included, it says `false`, prints one line why, and the tests run.
+
+- The event is a plain push to the default branch, and one merged pull request made the pushed commit.
+- The pushed tree is the tree of the pull request head.
+- The head held all of its base, its base was never changed, and no other pull request shares its branch and head. A pull request run tests the merge with the base, so only then did it test these files.
+- The newest `pull_request` run of the workflow for that head is finished, and in its latest attempt each job in `jobs` ended with `success`. A skipped job does not count: when `ui_paths` skipped the screen job, the merge runs it.
+- Both runs used the same commit of each shared workflow. Any new commit in this repo between the two runs means `false`.
+
+Take care of three things:
+
+- `jobs` must name every test job of the call. `tested: true` leaves out all of them, so a job that is not named is a test that is lost.
+- Every matrix leg or second call of the workflow has its own job names. Give each call its own `seen` answer, or name the jobs of all calls.
+- When no job of `ci` starts, a later job with `needs: ci` can be skipped too. Give such a job its own `if`.
+
 ## Speed rules
 
 Each macOS job runs in its own throwaway VM, deleted when the job ends. DerivedData, SwiftPM checkouts and anything else a job writes are gone after it, so every run builds cold. There is no cross-run cache today.
@@ -112,6 +161,7 @@ The numbers in the table below were measured on hacker-bar, hidden and blurred (
 | One VM for the screen tests and the Release build | Two jobs booted two 12 GB VMs at once for about 90 s of work each (blurred). |
 | Debug and Release keep separate DerivedData folders (`logic`, `test`, `release`, each with an `-spm` twin) | The two configurations never write the same files. |
 | No `actions/cache` on self-hosted runners | hidden spends about 10 s per job restoring and saving its cache. |
+| `tested` from `actions/same-tree` | 18 of 20 macOS runs after a merge tested files that the pull request had already tested. |
 | Release build only on pushes to the default branch | hacker-bar built Release on every PR and again on the merge push. |
 | `paths-ignore` for docs, plus `concurrency` in the caller that cancels superseded PR runs (never a default-branch run) | hacker-bar ran 66 times in 24 h, docs-only commits included. |
 | Pure-logic code gets a test target without `TEST_HOST`, run as `logic_scheme` | An app-hosted test pays about 15 to 20 s of app startup; hacker-bar's tests themselves run in about 2 s. |
@@ -127,6 +177,7 @@ Each is off by default, so a caller that does not set it sees no change.
 | `logic_scheme` | Runs a scheme with no `TEST_HOST` on the build runner on every call | Pure-logic code in its own test target |
 | `screen_scheme` | Runs the app-hosted and render scheme; same as the old `test_scheme` | Tests that open the app |
 | `ui_paths` | A PR runs the screen job only if its diff touches one of these globs | The screen tests are slow and only UI changes need them |
+| `tested` | `true` leaves out the logic job and the test steps; the Release build stays | The answer of `actions/same-tree`, see "No second test after the merge" |
 | `parallel_testing` | Adds `-parallel-testing-enabled YES` to the test run | Tests spread over several classes; measure before and after |
 | `test_action` | `test` (default) or `build-for-testing`; `build-for-testing` runs on the build runner | A destination with no runtime to run on: the VM has the iOS Simulator SDK, so a caller without a Simulator runtime passes `build-for-testing` with `destination: generic/platform=iOS Simulator` |
 | `pre_test_command` | Runs before `xcodebuild` in the logic job and again in the screen job | Cheap scripted checks, or generating the project (each job has its own checkout) |
